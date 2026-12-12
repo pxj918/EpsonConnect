@@ -1,0 +1,22 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+.swiftpm/
+.build/
+Package.resolved
+
+# 产物
+EpsonConnect-unsigned.ipa
+Payload/
+*.app
+
+# 运行时
+.epson-token.json
+*.log
+
+# 系统
+.DS_Store
+Thumbs.db
