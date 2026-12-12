@@ -29,11 +29,16 @@ jobs:
           else
             cd EpsonConnectKit
           fi
-          swift test --parallel
+          # 不用 --parallel：并行模式下 XCTest 不打 "Executed N tests" 汇总行，
+          # 日志里看不出到底跑了几个。11 个用例串行也就 1 秒。
+          swift test
 
   # ── 2. macOS 上编 iOS App，出未签名 IPA ──────────────────
+  # 注意：别写 macos-14。截至 2026-12 该镜像已下架，请求不存在的标签
+  # GitHub 会秒取消、不分配 runner（runner_name 为空、零 step）。
+  # 当前可用：macos-latest / macos-26 / macos-15 / macos-26-intel / xcode-27
   build-ipa:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
